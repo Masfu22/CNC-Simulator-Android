@@ -3,13 +3,15 @@ import { en, type MessageKey } from './locales/en'
 // en.ts is the source; every catalog has every key (enforced by Record<MessageKey, string>)
 import { es } from './locales/es'
 import { ptBR } from './locales/pt-BR'
+import { id } from './locales/id'
 
 export type { MessageKey }
 
 export const LANGUAGES = [
   { code: 'pt-BR', label: 'Português (Brasil)' },
   { code: 'en', label: 'English' },
-  { code: 'es', label: 'Español' }
+  { code: 'es', label: 'Español' },
+  { code: 'id', label: 'Bahasa Indonesia' }
 ] as const
 
 export type Language = (typeof LANGUAGES)[number]['code']
@@ -17,7 +19,7 @@ export const DEFAULT_LANGUAGE: Language = 'pt-BR'
 
 export type Params = Record<string, string | number>
 
-const catalogs: Record<Language, Record<MessageKey, string>> = { en, 'pt-BR': ptBR, es }
+const catalogs: Record<Language, Record<MessageKey, string>> = { en, 'pt-BR': ptBR, es, id }
 
 export function isLanguage(v: unknown): v is Language {
   return LANGUAGES.some((l) => l.code === v)
