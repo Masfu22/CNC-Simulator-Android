@@ -43,4 +43,4 @@ def test_export_dxf():
     response = client.post("/api/cad/generate-dxf", json=document)
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/dxf")
-    assert response.content.startswith(b"AutoCAD")
+    assert b"SECTION" in response.content\n    assert b"LINE" in response.content\n    assert response.content.endswith(b"EOF\\n")
