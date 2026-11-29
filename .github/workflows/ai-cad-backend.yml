@@ -1,0 +1,35 @@
+name: AI CAD Backend Tests
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/ai-cad-engineering-stage1"
+    paths:
+      - "ai-cad/backend/**"
+      - ".github/workflows/ai-cad-backend.yml"
+  pull_request:
+    paths:
+      - "ai-cad/backend/**"
+      - ".github/workflows/ai-cad-backend.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-cad/backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-cad/backend/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run API tests
+        run: python -m pytest -q
