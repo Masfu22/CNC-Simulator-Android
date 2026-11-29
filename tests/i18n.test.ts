@@ -4,11 +4,12 @@ import { localize, resolveLanguage, translate } from '../src/i18n'
 import { en } from '../src/i18n/locales/en'
 import { es } from '../src/i18n/locales/es'
 import { ptBR } from '../src/i18n/locales/pt-BR'
+import { id } from '../src/i18n/locales/id'
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
 describe('i18n', () => {
-  it.each([['pt-BR', ptBR], ['es', es]] as const)('%s has the same keys as en', (_lang, catalog) => {
+  it.each([['pt-BR', ptBR], ['es', es], ['id', id]] as const)('%s has the same keys as en', (_lang, catalog) => {
     expect(Object.keys(catalog).sort()).toEqual(Object.keys(en).sort())
   })
 
@@ -30,6 +31,7 @@ describe('i18n', () => {
     expect(resolveLanguage('pt')).toBe('pt-BR')
     expect(resolveLanguage('es-AR')).toBe('es')
     expect(resolveLanguage('en-US')).toBe('en')
+    expect(resolveLanguage('id-ID')).toBe('id')
     expect(resolveLanguage('de-DE')).toBe('pt-BR')
   })
 
