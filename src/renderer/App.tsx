@@ -4,6 +4,7 @@ import { LANGUAGES, isLanguage } from '@i18n/index'
 import type { MenuCommand, OpenedFile, RecentItem } from '../preload/api'
 import { EXAMPLES, EXERCISES, loadBundled } from './bundled'
 import { HelpMenu, ShortcutsDialog } from './components/HelpMenu'
+import { CNCKnowledge } from './components/CNCKnowledge'
 import { NewProgramDialog } from './components/NewProgramDialog'
 import { OpenProgramDialog } from './components/OpenProgramDialog'
 import type { SetupChoice } from './components/SetupPicker'
@@ -55,6 +56,7 @@ export function App() {
   const [learn, setLearn] = useState(() => read(LEARN_KEY) === '1')
   const [tour, setTour] = useState(-1)
   const [shortcuts, setShortcuts] = useState(false)
+  const [knowledge, setKnowledge] = useState(false)
   /** A program waiting for its machine and control (Open program dialog). */
   const [pending, setPending] = useState<OpenedFile | null>(null)
   const [creating, setCreating] = useState(false)
@@ -299,7 +301,7 @@ export function App() {
               </button>
             </span>
           )}
-          <HelpMenu learn={learn} onLearn={changeLearn} onTour={() => setTour(0)} onShortcuts={() => setShortcuts(true)} />
+          <HelpMenu learn={learn} onLearn={changeLearn} onTour={() => setTour(0)} onShortcuts={() => setShortcuts(true)} onKnowledge={() => setKnowledge(true)} />
         </div>
       </header>
 
@@ -347,6 +349,7 @@ export function App() {
 
       {isDoc && tour >= 0 && <Tour step={tour} onStep={setTour} onClose={closeTour} />}
       {shortcuts && <ShortcutsDialog onClose={() => setShortcuts(false)} />}
+      {knowledge && <CNCKnowledge onClose={() => setKnowledge(false)} />}
       {pending && (
         <OpenProgramDialog
           name={pending.name}
