@@ -5,13 +5,11 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputType;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -91,10 +89,7 @@ public class CadActivity extends Activity {
         back.setOnClickListener(v -> finish());
         root.addView(back);
 
-        ScrollView wrapper = new ScrollView(this);
-        wrapper.setFillViewport(true);
-        wrapper.addView(root);
-        setContentView(wrapper);
+        setContentView(root);
     }
 
     private void addTool(LinearLayout row, String label, View.OnClickListener listener) {
@@ -171,7 +166,7 @@ public class CadActivity extends Activity {
 
     private void callBackend(boolean validateDocument) {
         String base = backendUrl.getText().toString().trim().replaceAll("/+$", "");
-        if (base.isEmpty() || !(base.startsWith("https://") || base.startsWith("http://10.0.2.2"))) {
+        if (base.isEmpty() || !base.startsWith("https://")) {
             Toast.makeText(this, "Masukkan URL backend HTTPS terlebih dahulu.", Toast.LENGTH_LONG).show();
             return;
         }
