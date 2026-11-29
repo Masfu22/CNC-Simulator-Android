@@ -1213,3 +1213,43 @@ kbd { font: 12px var(--f-mono); padding: 1px 6px; border: 1px solid var(--line);
   }
 }
 
+
+/* Indonesian CNC learning reference */
+.modal.cnc-knowledge {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(88vh, 820px);
+  display: flex;
+  flex-direction: column;
+}
+.knowledge-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border, #444);
+}
+.knowledge-tabs button {
+  border: 1px solid var(--border, #444);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.knowledge-tabs button.on { background: var(--accent, #356b8c); color: white; }
+.knowledge-search { display: grid; gap: 6px; padding: 10px 12px; font-size: 13px; }
+.knowledge-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #444);
+  border-radius: 6px;
+  background: var(--panel, #222);
+  color: inherit;
+}
+.knowledge-list { overflow: auto; min-height: 0; padding: 4px 12px 12px; display: grid; gap: 8px; }
+.knowledge-card { border: 1px solid var(--border, #444); border-radius: 8px; padding: 10px 12px; }
+.knowledge-card h3 { margin: 0 0 6px; font-size: 16px; }
+.knowledge-card p { margin: 4px 0; line-height: 1.45; }
+.knowledge-card code { display: block; margin: 8px 0; padding: 8px; overflow-x: auto; }
+.knowledge-disclaimer { padding: 8px 12px; margin: 0; font-size: 12px; color: var(--muted, #aaa); border-top: 1px solid var(--border, #444); }
