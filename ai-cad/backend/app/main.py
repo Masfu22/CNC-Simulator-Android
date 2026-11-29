@@ -1,16 +1,16 @@
 from __future__ import annotations
 
-from io import BytesIO
+from io import StringIO
 
 import ezdxf
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 
 from .models import CADDocument, CircleEntity, LineEntity, RectangleEntity
 
 app = FastAPI(
     title="AI CAD Engineering API",
-    version="0.1.0",
+    version="0.1.1",
     description="Stage 1: validated 2D CAD geometry and DXF export.",
 )
 
@@ -59,14 +59,14 @@ def generate_dxf(document: CADDocument):
                 ]
                 modelspace.add_lwpolyline(points, close=True)
 
-        output = BytesIO()
+        # ezdxf writes text to a text stream; encode only for the HTTP response.
+        output = StringIO()
         drawing.write(output)
-        output.seek(0)
-        filename = "ai-cad-export.dxf"
-        return StreamingResponse(
-            output,
+        dxf_bytes = output.getvalue().encode("utf-8")
+        return Response(
+            content=dxf_bytes,
             media_type="application/dxf",
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            headers={"Content-Disposition": 'attachment; filename="ai-cad-export.dxf"'},
         )
     except (ValueError, ezdxf.DXFError) as exc:
         raise HTTPException(status_code=422, detail=f"DXF generation failed: {exc}") from exc
