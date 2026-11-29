@@ -2,6 +2,9 @@
 
 This directory is intentionally separate from the existing app's WebView entry point.
 
-The initial Canvas implementation will be added here and integrated only after a dedicated Android module/build workflow can compile it without regressing the existing CNC Simulator APK.
+## Implemented source
+- `CadEntity.kt`: Kotlin data types for line, circle, and rectangle.
+- `CadCanvasView.kt`: Android Canvas rendering, 10 mm grid, model-space axes, pinch zoom, and one-finger pan.
 
-Current status: model and drawing-view prototype source planned; not yet part of the installed APK.
+## Integration status
+The source is not yet wired into the existing Android Gradle app or launcher. Keeping it isolated protects the current CNC Simulator WebView APK while we establish a separate compile/test target. Next stage: add a dedicated native CAD screen/module and connect the CAD model to project save/load.
