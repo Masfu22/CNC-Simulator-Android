@@ -1,29 +1,40 @@
-# AI CAD Engineering — Stage 1
+# AI CAD Engineering — Android integration stage
 
-This feature is being developed **inside the existing CNC-Simulator-Android repository** in an isolated `ai-cad/` directory. Existing CNC Simulator files and the current Android packaging workflow are intentionally untouched.
+CAD development is kept inside the existing `Masfu22/CNC-Simulator-Android` repository and feature branch. The existing CNC Simulator renderer remains intact.
 
-## Stage 1 scope
-- CAD 2D API model with millimetres as the default unit.
-- Validate basic entities: line, circle, rectangle.
-- Generate a DXF file from validated geometry.
-- Android-native drawing prototype source (Canvas view) kept separate from the existing WebView app until integration can be tested.
+## Implemented
+- Native Android CAD 2D screen opened from the existing app's **Buka CAD 2D** button.
+- Line, circle, and rectangle creation using millimetre coordinates.
+- Canvas grid, X/Y axes, pan, and pinch zoom.
+- Offline DXF export through Android's file picker.
+- Optional HTTPS connection to the FastAPI backend:
+  - `GET /health`
+  - `POST /api/cad/validate`
+- Backend validation and DXF generation with FastAPI, Pydantic, and ezdxf.
+- GitHub Actions checks for Python API tests and Android APK build.
 
-## Backend
-Python 3.11+; FastAPI; Pydantic; ezdxf.
-
-Run:
+## Run backend locally or deploy
+Python 3.11+:
 ```bash
 cd ai-cad/backend
 python -m pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Health: `GET /health`
-Validate: `POST /api/cad/validate`
-DXF: `POST /api/cad/generate-dxf`
+Routes:
+- Health: `GET /health`
+- Validate geometry: `POST /api/cad/validate`
+- Generate backend DXF: `POST /api/cad/generate-dxf`
 
-## Safety and limitations
-- The AI layer is not connected yet. No arbitrary AI-generated Python is executed.
-- No 3D/CadQuery or CNC toolpath/G-code generation is included in Stage 1.
-- Android source is a prototype and is not yet wired into the existing APK entry point.
-- This stage is not a machine-ready CAD/CAM system. Validate exported DXF in your CAD software before CNC use.
+The Android editor works offline for drawing and DXF export. To connect API validation, enter the deployed backend's public HTTPS URL in the CAD screen. A backend has not been deployed or assigned a URL in this stage.
+
+## Android build
+GitHub Actions workflow: `.github/workflows/android-apk.yml`
+It runs npm typecheck/lint/tests, builds the renderer, packages the Android debug APK, and uploads the APK artifact when the workflow succeeds.
+
+## Not implemented yet
+- AI prompt-to-CAD generation/API provider.
+- DXF import, project persistence, dimensions, layers, and undo/redo.
+- 3D CadQuery and CNC toolpath/G-code generation.
+
+DXF output is a 2D geometry exchange file, not a machine-ready CNC program. Verify geometry and machining setup in a suitable CAD/CAM application before production.
