@@ -89,9 +89,22 @@ public class MainActivity extends Activity {
                 }
             }
         });
-        setContentView(webView);
+        LinearLayout host = new LinearLayout(this);
+        host.setOrientation(LinearLayout.VERTICAL);
+        Button cadButton = new Button(this);
+        cadButton.setText("Buka CAD 2D");
+        cadButton.setOnClickListener(v -> openCadScreen());
+        host.addView(cadButton, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        host.addView(webView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(host);
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+    }
+
+    private void openCadScreen() {
+        startActivity(new Intent(this, com.cncsmartgen.simulator.cad.CadActivity.class));
     }
 
     @Override
@@ -125,6 +138,11 @@ public class MainActivity extends Activity {
 
     /** Saves the renderer's generated Blob text to Android's public Downloads collection. */
     private final class AndroidDownloads {
+        @JavascriptInterface
+        public void openCadScreen() {
+            runOnUiThread(() -> MainActivity.this.openCadScreen());
+        }
+
         @JavascriptInterface
         public void saveTextFile(String name, String text, String mimeType) {
             runOnUiThread(() -> {
