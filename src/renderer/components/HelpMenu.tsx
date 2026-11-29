@@ -8,10 +8,11 @@ interface Props {
   onLearn: (on: boolean) => void
   onTour: () => void
   onShortcuts: () => void
+  onKnowledge: () => void
 }
 
 /** A small "?" in the corner: tour, learning mode and keyboard shortcuts. */
-export function HelpMenu({ learn, onLearn, onTour, onShortcuts }: Props) {
+export function HelpMenu({ learn, onLearn, onTour, onShortcuts, onKnowledge }: Props) {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -36,6 +37,7 @@ export function HelpMenu({ learn, onLearn, onTour, onShortcuts }: Props) {
       {open && (
         <div className="dropdown" role="menu">
           <button role="menuitem" onClick={pick(onTour)}>{t('tour.start')}</button>
+          <button role="menuitem" onClick={pick(onKnowledge)}>Pengetahuan CNC</button>
           <button role="menuitemcheckbox" aria-checked={learn} onClick={pick(() => onLearn(!learn))}>
             {learn ? '✓ ' : ''}
             {t('help.learn')}
