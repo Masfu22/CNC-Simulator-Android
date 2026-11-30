@@ -94,16 +94,25 @@ public class MainActivity extends Activity {
         LinearLayout host = new LinearLayout(this);
         host.setOrientation(LinearLayout.VERTICAL);
         Button cadButton = new Button(this);
-        cadButton.setText("Buka CAD 2D");
+        cadButton.setText("CAD 2D  ·  Gambar Teknik");
+        cadButton.setAllCaps(false);
+        cadButton.setTextColor(0xFF17191C);
+        cadButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFF5B800));
+        cadButton.setMinHeight(dp(48));
+        cadButton.setElevation(dp(2));
         cadButton.setOnClickListener(v -> openCadScreen());
-        host.addView(cadButton, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams cadParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cadParams.setMargins(dp(10), dp(8), dp(10), dp(6));
+        host.addView(cadButton, cadParams);
         host.addView(webView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(host);
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
     }
+
+    private int dp(int value) { return (int) (value * getResources().getDisplayMetrics().density + 0.5f); }
 
     private void openCadScreen() {
         startActivity(new Intent(this, com.cncsmartgen.simulator.cad.CadActivity.class));
