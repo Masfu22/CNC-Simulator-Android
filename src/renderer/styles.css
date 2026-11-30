@@ -1253,3 +1253,164 @@ kbd { font: 12px var(--f-mono); padding: 1px 6px; border: 1px solid var(--line);
 .knowledge-card p { margin: 4px 0; line-height: 1.45; }
 .knowledge-card code { display: block; margin: 8px 0; padding: 8px; overflow-x: auto; }
 .knowledge-disclaimer { padding: 8px 12px; margin: 0; font-size: 12px; color: var(--muted, #aaa); border-top: 1px solid var(--border, #444); }
+
+
+/* CADAL Android touch-first workspace: focus panes, large controls, safe-area support. */
+.mobile-workspace-nav { display: none; }
+
+@media screen and (max-width: 760px) {
+  html, body, #root { height: 100%; min-height: 100%; }
+  body { overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .app { height: 100dvh; min-height: 0; overflow: hidden; }
+  .titlebar { flex: none; gap: 4px; padding: 5px 8px; }
+  .brand-mark { min-height: 30px; }
+  .doc-tabs { min-height: 34px; }
+  .doc-tab { min-height: 34px; }
+  .titlebar-right { gap: 5px; }
+  .browser-file { gap: 5px; }
+  .browser-file .btn { min-height: 42px; padding: 6px 10px; }
+  .workspace { flex: 1; min-height: 0; height: auto; padding: 0; gap: 0; overflow: hidden; }
+  .mobile-workspace-nav {
+    order: 10;
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    z-index: 5;
+  }
+  .mobile-workspace-nav button {
+    min-width: 0;
+    min-height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    touch-action: manipulation;
+  }
+  .mobile-workspace-nav button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .status-bar { display: none !important; }
+  .machine-panel, .model-layout {
+    order: 0;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    padding: 6px;
+    gap: 6px;
+  }
+  .machine-panel { display: flex; flex-direction: column; }
+  .mp-top { flex: 1; min-height: 0; height: auto; }
+  .mp-display { flex: 1; min-height: 0; height: auto; }
+  .mp-screen {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .cnc-title { flex: none; min-height: 34px; padding: 5px 8px; font-size: 12px; }
+  .mp-status { flex: none; }
+  .mp-body {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .mp-body.full { grid-template-rows: minmax(0, 1fr); }
+  .mp-body > .panel, .mp-page, .mp-body .panel { min-height: 0; height: 100%; overflow: hidden; }
+  .mp-page { border-radius: 0; }
+  .mp-page .stage { min-height: 0; height: 100%; }
+  .mp-scroll { max-height: none; min-height: 0; height: 100%; overflow: auto; }
+  .mp-body .splitter, .softkeys { display: none !important; }
+  .machine-panel .mdi, .machine-panel .operator-panel { display: none; }
+  .machine-panel .player {
+    flex: none;
+    display: flex;
+    gap: 6px;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  .machine-panel .player .btn { min-height: 44px; border-radius: 10px; }
+  .machine-panel .player .track,
+  .machine-panel .player input[type=range] { flex: 1 1 100%; min-width: 0; }
+  .machine-panel .player .time { font-size: 11px; }
+  .machine-panel .player .btn.play { min-width: 88px; }
+  .machine-panel.mobile-pane-simulation .mp-body > .panel:not(.mp-page),
+  .machine-panel.mobile-pane-simulation .mp-body > .splitter { display: none !important; }
+  .machine-panel.mobile-pane-simulation .mp-body { grid-template-rows: minmax(0, 1fr); }
+  .machine-panel.mobile-pane-program .mp-body > .mp-page,
+  .machine-panel.mobile-pane-program .mp-body > .splitter { display: none !important; }
+  .machine-panel.mobile-pane-program .mp-body { display: grid; grid-template-rows: minmax(0, 1fr); }
+  .machine-panel.mobile-pane-program .mp-body > .panel:not(.mp-page) {
+    display: flex !important;
+    min-height: 0;
+    height: 100%;
+    border-radius: 10px;
+  }
+  .machine-panel.mobile-pane-program .panel-title {
+    flex: none;
+    min-height: 48px;
+    gap: 5px;
+    padding: 6px;
+    letter-spacing: 0;
+  }
+  .machine-panel.mobile-pane-program .panel-title .file { max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .machine-panel.mobile-pane-program .panel-title .modes { display: flex; gap: 4px; }
+  .machine-panel.mobile-pane-program .panel-title .zoom { display: none; }
+  .machine-panel.mobile-pane-program .panel-title .btn { min-height: 40px; }
+  .machine-panel.mobile-pane-program .code { min-height: 0; font-size: 14px; }
+  .machine-panel.mobile-pane-control { overflow-y: auto; }
+  .machine-panel.mobile-pane-control .mp-top { flex: none; min-height: 280px; }
+  .machine-panel.mobile-pane-control .mp-screen { min-height: 280px; height: auto; overflow: visible; }
+  .machine-panel.mobile-pane-control .mp-body { flex: none; min-height: 220px; grid-template-rows: minmax(220px, auto); overflow: visible; }
+  .machine-panel.mobile-pane-control .mp-page { min-height: 220px; height: auto; }
+  .machine-panel.mobile-pane-control .mp-scroll { max-height: none; height: auto; overflow: visible; }
+  .machine-panel.mobile-pane-control .mdi,
+  .machine-panel.mobile-pane-control .operator-panel { display: flex; flex: none; }
+  .machine-panel.mobile-pane-control .mdi { flex-direction: column; gap: 7px; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .machine-panel.mobile-pane-control .mdi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  .machine-panel.mobile-pane-control .mdi-key { min-height: 44px; height: 44px; border-radius: 8px; font-size: 12px; }
+  .machine-panel.mobile-pane-control .operator-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .machine-panel.mobile-pane-control .op-key,
+  .machine-panel.mobile-pane-control .op-round { min-height: 48px; }
+  .model-layout { display: flex; flex-direction: column; }
+  .model-layout > .view { flex: 1; min-height: 0; height: auto; max-height: none; width: 100%; }
+  .model-layout .stage { min-height: 0; }
+  .model-layout .model-left { min-height: 0; height: auto; width: 100%; overflow: auto; }
+  .model-layout.mobile-pane-simulation .model-left { display: none; }
+  .model-layout.mobile-pane-program .view,
+  .model-layout.mobile-pane-control .view { display: none; }
+  .model-layout.mobile-pane-program .model-left { display: flex; flex: 1; }
+  .model-layout.mobile-pane-program .feature-tree { display: none; }
+  .model-layout.mobile-pane-program .model-left > .panel { flex: 1; min-height: 0; height: 100%; }
+  .model-layout.mobile-pane-control .model-left { display: flex; flex: 1; }
+  .model-layout.mobile-pane-control .model-left > .panel { display: none; }
+  .model-layout.mobile-pane-control .feature-tree { max-height: none; flex: 1; }
+  .btn, .kind, .knowledge-tabs button, .knowledge-search input, select, input, textarea { border-radius: 10px; }
+  .modal, .dialog { border-radius: 16px; }
+  .knowledge-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .knowledge-tabs button { min-height: 44px; flex: none; }
+}
+@media screen and (max-width: 420px) {
+  .machine-panel, .model-layout { padding: 4px; gap: 5px; }
+  .mobile-workspace-nav { gap: 4px; padding-inline: 6px; }
+  .mobile-workspace-nav button { min-height: 46px; font-size: 12px; }
+  .machine-panel.mobile-pane-program .panel-title .file { max-width: 32%; }
+}
