@@ -154,6 +154,8 @@ export function Workspace({ init, cfg, active, layout, learn, onLearn, onHelp, o
   const { fontSize, codeWidth, changeFont, startResize } = useCodePanel()
   /** Page of the machine layout picked with the soft keys. */
   const [screen, setScreen] = useState<Screen>('graph')
+  /** Simplified focus navigation for narrow touch screens; desktop layout is unchanged. */
+  const [mobilePane, setMobilePane] = useState<'simulation' | 'program' | 'control'>('simulation')
   const [view, setView] = useState<{ kind: ViewKind; n: number }>({ kind: 'iso', n: 0 })
   /** Orthographic camera (as in CAD programs) or perspective; kept for the next documents. */
   const [ortho, setOrtho] = useState(() => readFlag(storage, ORTHO_KEY, true))
@@ -706,9 +708,14 @@ export function Workspace({ init, cfg, active, layout, learn, onLearn, onHelp, o
 
   return (
     <div className={`workspace ${active ? 'active' : ''}`} hidden={!active}>
+      <nav className="mobile-workspace-nav" role="tablist" aria-label="Navigasi layar">
+        <button type="button" className={mobilePane === 'simulation' ? 'active' : ''} aria-pressed={mobilePane === 'simulation'} onClick={() => { setMobilePane('simulation'); setScreen('graph') }}>Simulasi</button>
+        <button type="button" className={mobilePane === 'program' ? 'active' : ''} aria-pressed={mobilePane === 'program'} onClick={() => { setMobilePane('program'); setScreen('prog') }}>Program</button>
+        <button type="button" className={mobilePane === 'control' ? 'active' : ''} aria-pressed={mobilePane === 'control'} onClick={() => { setMobilePane('control'); setScreen('setting') }}>Kontrol</button>
+      </nav>
       {
         layout === 'model' ? (
-          <main className="model-layout" style={{ '--code-w': `${codeWidth}px` } as CSSProperties}>
+          <main className={`model-layout mobile-pane-${mobilePane}`} style={{ '--code-w': `${codeWidth}px` } as CSSProperties}>
             <aside className="model-left">
               <FeatureTree
                 program={program.name}
@@ -746,7 +753,7 @@ export function Workspace({ init, cfg, active, layout, learn, onLearn, onHelp, o
           </main>
         ) : (
           // Machine screen: the control's display with its soft keys and MDI keys, over the operator panel
-          <main className="machine-panel" style={{ '--code-w': `${codeWidth}px` } as CSSProperties}>
+          <main className={`machine-panel mobile-pane-${mobilePane}`} style={{ '--code-w': `${codeWidth}px` } as CSSProperties}>
             <div className="mp-top">
               <div className="mp-display">
                 <div className="mp-screen">
@@ -824,7 +831,7 @@ export function Workspace({ init, cfg, active, layout, learn, onLearn, onHelp, o
                     {screen !== 'prog' && (
                       <div className="splitter" role="separator" aria-orientation="vertical" aria-label={t('layout.resize')} title={t('layout.resize')} onPointerDown={(e) => startResize(e, -1)} />
                     )}
-                    {programPanel(false, false)}
+                    {programPanel(false, mobilePane === 'program')}
                   </div>
                 </div>
                 <SoftKeys group={groupOf(screen)} screen={screen} onScreen={setScreen} />
