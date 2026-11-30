@@ -1414,3 +1414,10 @@ kbd { font: 12px var(--f-mono); padding: 1px 6px; border: 1px solid var(--line);
   .mobile-workspace-nav button { min-height: 46px; font-size: 12px; }
   .machine-panel.mobile-pane-program .panel-title .file { max-width: 32%; }
 }
+
+/* Keep the Control tab focused on setup and operator controls, not the G-code pane. */
+@media screen and (max-width: 760px) {
+  .machine-panel.mobile-pane-control .mp-body > .panel:not(.mp-page),
+  .machine-panel.mobile-pane-control .mp-body > .splitter { display: none !important; }
+  .machine-panel.mobile-pane-control .mp-body { grid-template-rows: minmax(220px, auto); }
+}
